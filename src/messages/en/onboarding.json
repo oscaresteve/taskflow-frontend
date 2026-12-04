@@ -17,6 +17,7 @@
     "namePlaceholder": "Website Redesign",
     "keyLabel": "Key",
     "keyPlaceholder": "WEB",
+    "keyHelp": "Prefixes every task code, like {key}-14.",
     "descriptionLabel": "Description",
     "descriptionPlaceholder": "Redesign of the marketing site",
     "submitButton": "Create project",
