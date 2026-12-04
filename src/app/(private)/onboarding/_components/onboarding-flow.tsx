@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { cn } from "@/lib/utils";
+import { StepProgress } from "@/components/common/step-progress";
 import { WorkspaceResponseDto } from "@/lib/dtos/workspaces.dto";
 import { OnboardingWorkspaceForm } from "./onboarding-workspace-form";
 import { OnboardingProjectForm } from "./onboarding-project-form";
@@ -24,6 +24,9 @@ export function OnboardingFlow({ name }: OnboardingFlowProps) {
 
   return (
     <div className="flex w-md flex-col">
+      {/* Sin vuelta atrás, al contrario que el registro: el paso 1 ya creó el espacio, así que
+          deshacerlo sería borrarlo. */}
+      <StepProgress step={step} total={2} className="mb-6" />
       {workspace ? (
         <>
           <h1 className="text-3xl font-semibold text-balance">{t("onboardingFlow.projectStepTitle")}</h1>
@@ -44,11 +47,6 @@ export function OnboardingFlow({ name }: OnboardingFlowProps) {
           <OnboardingWorkspaceForm name={name} onCreated={setWorkspace} />
         </>
       )}
-      <div className="mt-8 flex justify-center gap-1.5">
-        {[1, 2].map((s) => (
-          <span key={s} className={cn("h-1 w-8 rounded-full", s <= step ? "bg-foreground" : "bg-muted")} />
-        ))}
-      </div>
     </div>
   );
 }

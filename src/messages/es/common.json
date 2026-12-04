@@ -61,5 +61,8 @@
   },
   "favoritesFilter": {
     "label": "Favoritos"
+  },
+  "stepProgress": {
+    "counter": "Paso {step} de {total}"
   }
 }

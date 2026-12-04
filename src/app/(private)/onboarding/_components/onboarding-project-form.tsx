@@ -12,7 +12,7 @@ import { CreateProjectDto, createProjectSchema } from "@/lib/schemas/project.sch
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
-import { underlineFieldLabelClassName, underlineInputClassName } from "./onboarding-styles";
+import { underlineFieldLabelClassName, underlineInputClassName } from "@/lib/form-styles";
 
 interface OnboardingProjectFormProps {
   workspaceSlug: string;
