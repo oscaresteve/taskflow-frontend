@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
@@ -11,8 +11,9 @@ import { ProjectResponseDto } from "@/lib/dtos/projects.dto";
 import { CreateProjectDto, createProjectSchema } from "@/lib/schemas/project.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+import { ICONS } from "@/lib/icons";
 import { Controller, useForm } from "react-hook-form";
-import { underlineFieldLabelClassName, underlineInputClassName } from "./onboarding-styles";
+import { underlineFieldLabelClassName, underlineInputClassName } from "@/lib/form-styles";
 
 interface OnboardingProjectFormProps {
   workspaceSlug: string;
@@ -64,6 +65,8 @@ export function OnboardingProjectForm({ workspaceSlug, workspaceName, onCreated,
                 aria-invalid={fieldState.invalid}
                 id="project-name"
                 type="text"
+                // Igual que el nombre del espacio: propuesto, así que se selecciona al enfocar.
+                onFocus={(e) => e.target.select()}
                 placeholder={t("onboardingProjectForm.namePlaceholder")}
                 required
                 autoFocus
@@ -91,7 +94,17 @@ export function OnboardingProjectForm({ workspaceSlug, workspaceName, onCreated,
                 required
                 className={underlineInputClassName}
               />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              {/* Nadie sabe para qué es una clave la primera vez que la pide una pantalla, así que
+                  el ejemplo se construye con la suya: se escribe WEB y la ayuda dice WEB-14. */}
+              {fieldState.invalid ? (
+                <FieldError errors={[fieldState.error]} />
+              ) : (
+                <FieldDescription>
+                  {t("onboardingProjectForm.keyHelp", {
+                    key: field.value || t("onboardingProjectForm.keyPlaceholder"),
+                  })}
+                </FieldDescription>
+              )}
             </Field>
           )}
         />
@@ -116,9 +129,16 @@ export function OnboardingProjectForm({ workspaceSlug, workspaceName, onCreated,
         />
         <Field className="mt-4 gap-2">
           <Button type="submit" size="lg" className="w-full" disabled={form.formState.isSubmitting}>
+            {form.formState.isSubmitting && <ICONS.loading className="animate-spin" aria-hidden="true" />}
             {t("onboardingProjectForm.submitButton")}
           </Button>
-          <Button type="button" variant="ghost" className="w-full" onClick={onSkip}>
+          <Button
+            type="button"
+            variant="ghost"
+            className="w-full"
+            onClick={onSkip}
+            disabled={form.formState.isSubmitting}
+          >
             {t("onboardingProjectForm.skipButton")}
           </Button>
         </Field>

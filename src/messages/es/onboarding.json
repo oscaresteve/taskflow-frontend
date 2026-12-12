@@ -17,6 +17,7 @@
     "namePlaceholder": "Rediseño del sitio web",
     "keyLabel": "Clave",
     "keyPlaceholder": "WEB",
+    "keyHelp": "Encabeza el código de cada tarea, como {key}-14.",
     "descriptionLabel": "Descripción",
     "descriptionPlaceholder": "Rediseño del sitio web de marketing",
     "submitButton": "Crear proyecto",

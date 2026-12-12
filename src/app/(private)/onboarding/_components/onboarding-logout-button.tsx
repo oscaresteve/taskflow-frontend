@@ -44,7 +44,6 @@ export function OnboardingLogoutButton() {
             <Button
               variant="ghost"
               size="icon"
-              className="absolute top-4 right-4"
               onClick={() => setLogOutOpen(true)}
               aria-label={t("onboardingLogoutButton.logOut")}
             />

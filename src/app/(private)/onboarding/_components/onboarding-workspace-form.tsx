@@ -11,8 +11,9 @@ import { WorkspaceResponseDto } from "@/lib/dtos/workspaces.dto";
 import { CreateWorkspaceDto, createWorkspaceSchema } from "@/lib/schemas/workspace.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+import { ICONS } from "@/lib/icons";
 import { Controller, useForm } from "react-hook-form";
-import { underlineFieldLabelClassName, underlineInputClassName } from "./onboarding-styles";
+import { underlineFieldLabelClassName, underlineInputClassName } from "@/lib/form-styles";
 
 interface OnboardingWorkspaceFormProps {
   name: string;
@@ -61,6 +62,9 @@ export function OnboardingWorkspaceForm({ name, onCreated }: OnboardingWorkspace
                 aria-invalid={fieldState.invalid}
                 id="name"
                 type="text"
+                // El nombre llega propuesto, y lo normal es aceptarlo o sustituirlo entero: se
+                // selecciona al enfocar para que escribir no concatene al final de la propuesta.
+                onFocus={(e) => e.target.select()}
                 placeholder={t("onboardingWorkspaceForm.namePlaceholder")}
                 required
                 autoFocus
@@ -91,6 +95,7 @@ export function OnboardingWorkspaceForm({ name, onCreated }: OnboardingWorkspace
         />
         <Field className="mt-4">
           <Button type="submit" size="lg" className="w-full" disabled={form.formState.isSubmitting}>
+            {form.formState.isSubmitting && <ICONS.loading className="animate-spin" aria-hidden="true" />}
             {t("onboardingWorkspaceForm.submitButton")}
           </Button>
         </Field>
